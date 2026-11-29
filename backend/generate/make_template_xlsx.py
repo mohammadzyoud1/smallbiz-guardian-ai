@@ -14,7 +14,7 @@ with open(csv_path, encoding="utf-8") as f:
 transactions = pd.read_csv(csv_path, comment="#")
 
 settings_df = pd.DataFrame(
-    {"field": list(settings.keys()), "value": list(settings.values())}
+    {"key": list(settings.keys()), "value": list(settings.values())}
 )
 
 # Write two sheets

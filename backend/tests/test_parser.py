@@ -14,7 +14,7 @@ def test_unknown_category_becomes_other():
 
 
 def test_negative_amount_is_rejected():
-    _good, problems = parse_file("data/messy/messy2.csv")
+    _good, problems, _settings, _df = parse_file("data/messy/messy2.csv")
     assert len(problems) == 3                     
 
 
@@ -28,7 +28,7 @@ def test_weekly_net_is_inflow_minus_outflow():
     assert week["net"].iloc[0] == 120.0
 
 def test_xlsx_template_is_parsed():
-    good, problems = parse_file("data/templates/template_v1_example.xlsx")
+    good, problems, _settings, _df = parse_file("data/templates/template_v1_example.xlsx")
     assert len(good) == 7 and len(problems) == 0
 
 
