@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { t } from "../i18n";
-
+import { API } from "../api";
 interface Message {
   role: "owner" | "guardian";
   text: string;
@@ -12,7 +12,6 @@ interface Message {
 
 const props = defineProps<{ sessionId: string }>();
 
-const API = "http://127.0.0.1:8000";
 const messages = ref<Message[]>([]);
 const question = ref("");
 const busy = ref(false);

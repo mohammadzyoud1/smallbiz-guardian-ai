@@ -6,6 +6,7 @@ import ScenarioCard from "./components/ScenarioCard.vue";
 import ScenarioChart from "./components/ScenarioChart.vue";
 import ChatPanel from "./components/ChatPanel.vue";
 import { t, toggleLanguage, translateMessage } from "./i18n";
+import { API } from "./api";
 interface ReportMessage {
   code: string;
   params: Record<string, string | number>;
@@ -25,7 +26,6 @@ interface UploadResponse {
   report: QualityReport;
 }
 
-const API = "http://127.0.0.1:8000";
 const sessionId = ref<string | null>(null);
 const report = ref<QualityReport | null>(null);
 const weeks = ref(0);

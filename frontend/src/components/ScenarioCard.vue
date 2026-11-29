@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref, watch } from "vue";
 import { t, type Key } from "../i18n";
+import { API } from "../api";
 interface Slider {
   key: string;
   label: string;
@@ -20,7 +21,6 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ (e: "result", value: any): void }>();
 
-const API = "http://127.0.0.1:8000";
 const values = reactive<Record<string, number>>(
   Object.fromEntries(props.sliders.map((s) => [s.key, s.value])),
 );
